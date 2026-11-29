@@ -6,6 +6,8 @@ This cookbook entry describes how to generate an [OpenAPI](https://www.openapis.
 
 Every route ends up in the document with its path parameters. Where a route points to a controller method, the summary and description come from that method's docblock. swagger-php attributes on the method then add to the inferred operation: query parameters, headers, request bodies and responses.
 
+If you are publishing the OpenAPI specification document and the application has routes that are not part of its public API, such as admin pages, you may want to remove them from the document with an [OpenAPI Overlay](https://spec.openapis.org/overlay/latest.html).
+
 ## Adding the packages
 
 ```bash
