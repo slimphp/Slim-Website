@@ -204,7 +204,7 @@ The `id` parameter and its type come from the route pattern, and the summaries a
 
 ## In production
 
-Building the document on every request is fine while developing. For production it can be built once at deploy time, by a script that sets up the application's routes and calls `->saveAs('public/openapi.yaml')` in place of `->toYaml()`, and then served as a static file.
+Building the document on every request is fine while developing. For production it can be built once at deploy time and served as a static file. The deploy script needs the application's routes, so register them in a file that both `public/index.php` and the script include, such as `config/routes.php`. The script then builds the document as in Figure 2 and calls `->saveAs()` in place of `->toYaml()`, with a path built from `__DIR__`.
 
 ## Other resources
 
