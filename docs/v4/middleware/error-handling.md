@@ -244,11 +244,14 @@ $errorHandler->forceContentType('application/json');
 
 ## New HTTP Exceptions
 
-We have added named HTTP exceptions within the application. 
-These exceptions work nicely with the native renderers. 
-They can each have a `description` and `title` attribute as well to provide a bit more insight when the native HTML renderer is invoked. 
+Slim provides exception classes for common HTTP response codes. Their base class,
+`Slim\Exception\HttpSpecializedException`, extends `Slim\Exception\HttpException`
+and uses the status code defined by each subclass. Pass the current request when
+constructing an exception. The optional second argument overrides the default
+message, and the optional third argument provides the previous exception.
 
-The base class `HttpSpecializedException` extends `Exception` and comes with the following sub classes:
+An HTTP exception can also provide a title and description for the error renderer.
+Slim includes these specialized exceptions:
 
 * HttpBadRequestException
 * HttpForbiddenException
@@ -260,10 +263,13 @@ The base class `HttpSpecializedException` extends `Exception` and comes with the
 * HttpTooManyRequestsException
 * HttpUnauthorizedException
 
-You can extend the `HttpSpecializedException` class if they need any other response codes that we decide not to provide with the base repository. 
-Example if you wanted a 504 gateway timeout exception that behaves like the native ones you would do the following:
+To use a status code without a built-in exception class, extend
+`HttpSpecializedException`. The following class supplies a default message
+and uses status code 504:
 
 ```php
+use Slim\Exception\HttpSpecializedException;
+
 class HttpGatewayTimeoutException extends HttpSpecializedException
 {
     protected $code = 504;
