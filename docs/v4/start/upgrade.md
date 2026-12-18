@@ -129,7 +129,10 @@ Middleware execution has not changed and is still `Last In First Out (LIFO)` lik
 ## New App Factory
 
 The `AppFactory` component was introduced to reduce some of the friction caused by decoupling the PSR-7 implementation from the `App` core. 
-It detects which PSR-7 implementation and ServerRequest creator is installed in your project root and enables you to instantiate an app via `AppFactory::create()` and use `App::run()` without having to pass in a `ServerRequest` object. 
+`AppFactory::create()` selects the response factory when it creates the app. If you have not provided one, Slim looks for a supported implementation.
+
+Request creation happens later. By default, when you call `$app->run()` without a request, Slim uses `ServerRequestCreatorFactory` to find a supported request creator and build the request from PHP’s globals. If you already have a PSR-7 server request, pass it to `$app->run($request)` to skip this step.
+
 The following PSR-7 implementations and ServerRequest creator combos are supported:
 
 - [Slim PSR-7](https://github.com/slimphp/Slim-Psr7)
