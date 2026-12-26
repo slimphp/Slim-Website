@@ -1,5 +1,5 @@
 {% include header.html %}
-<div class="wrapper docs">
+<div class="wrapper docs docs-with-outline">
     <div class="container-fluid">
         <div class="row">
             <div class="col-md-3">
@@ -36,11 +36,22 @@
                 </div>
             </div>
 
-            <div class="col-md-8 docs-content">
+            <div class="col-md-8 col-lg-7 docs-content">
                 <h1 class="page-header">{{ page.title }}</h1>
                 <div class="edit-panel" style="margin: 0 0 1em 0;">
                     <a href="{{ site.slim_website_repo }}{{page.path}}" target="_blank" class="btn btn-default btn-sm"><i class="fa fa-github"></i> Edit This Page</a>
                 </div>
+                <details class="docs-outline-box hidden-lg hidden-print" hidden>
+                    <summary>
+                        <svg class="docs-outline-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                            <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        On this page
+                    </summary>
+                    <nav aria-label="On this page">
+                        <ul class="docs-outline-links"></ul>
+                    </nav>
+                </details>
                 {{ content }}
 
                 <nav>
@@ -75,6 +86,13 @@
                             {% endfor %}
                         {% endfor %}
                     </ul>
+                </nav>
+            </div>
+
+            <div class="col-lg-2 visible-lg-block hidden-print docs-outline">
+                <nav aria-labelledby="docs-outline-title" hidden>
+                    <div class="docs-outline-title" id="docs-outline-title">On this page</div>
+                    <ul class="docs-outline-links"></ul>
                 </nav>
             </div>
         </div>

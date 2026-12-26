@@ -1,0 +1,118 @@
+// The "On this page" list of the docs: a column on wide screens, a collapsed box on smaller ones
+@media (min-width: @screen-lg-min) {
+    // Make room for the column without making the content narrower
+    .wrapper.docs-with-outline {
+        width: 92%;
+    }
+
+    .docs-outline {
+        position: -webkit-sticky;
+        position: sticky;
+        top: (@navbar-height + @baseline);
+        max-height: ~"calc(100vh - @{navbar-height} - @{baseline})";
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}
+
+.docs-outline-title {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.docs-outline-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    line-height: 20px;
+
+    a {
+        display: block;
+        padding: 3px 0 3px 10px;
+        border-left: 1px solid #DDD;
+        color: #555;
+        word-wrap: break-word;
+
+        &:hover, &:focus {
+            color: @green;
+        }
+
+        &.active {
+            border-left-color: @green;
+            color: @green;
+        }
+    }
+
+    .docs-outline-sub a {
+        padding-left: 24px;
+    }
+}
+
+// Stop linked headings below the header and the box, which is 46px high
+@media (max-width: @screen-md-max) {
+    .docs-with-outline .docs-content {
+        // h2 already has 50px of padding above its text
+        h2 {
+            scroll-margin-top: 10px;
+        }
+
+        h3 {
+            scroll-margin-top: 56px;
+        }
+    }
+}
+
+.docs-outline-box {
+    position: -webkit-sticky;
+    position: sticky;
+    top: @navbar-height;
+    z-index: 10;
+    margin-bottom: @baseline;
+    background: #FFF;
+    border: 1px solid #DDD;
+    border-radius: 4px;
+
+    summary {
+        padding: 10px 15px;
+        cursor: pointer;
+        list-style: none;
+
+        // Safari shows its own arrow without this
+        &::-webkit-details-marker {
+            display: none;
+        }
+    }
+
+    .docs-outline-icon {
+        margin-right: 6px;
+        color: @green;
+        vertical-align: -2px;
+        transition: transform 0.2s;
+    }
+
+    &[open] .docs-outline-icon {
+        transform: rotate(90deg);
+    }
+
+    // The open list floats over the text, so that the page does not move
+    nav {
+        position: absolute;
+        top: 100%;
+        left: -1px;
+        right: -1px;
+        max-height: 60vh;
+        overflow-y: auto;
+        padding: 10px 15px;
+        background: #FFF;
+        border: 1px solid #DDD;
+        border-radius: 0 0 4px 4px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .docs-outline-links a {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+}
